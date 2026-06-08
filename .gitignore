@@ -1,0 +1,18 @@
+# === Backend ===
+backend-api/.env
+backend-api/src/main/resources/application.properties
+backend-api/target/
+backend-api/*.iml
+backend-api/.idea/
+
+# === Frontend ===
+admin-ui/node_modules/
+admin-ui/dist/
+admin-ui/.env
+
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

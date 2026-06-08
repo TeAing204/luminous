@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  /* Link CSS variables to Tailwind utility classes */
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-bright: var(--surface-bright);
+  
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-primary-fixed: var(--on-primary-fixed);
+  
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  
+  --font-headline: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  :root {
+    /* LIGHT MODE COLORS */
+    --primary: #e64a93; /* Darker vivid pink for light bg */
+    --secondary: #8b5cf6; /* Vivid purple */
+    
+    --surface: #f8fafc; /* Slate 50 - Very light gray */
+    --on-surface: #0f172a; /* Slate 900 - Dark text */
+    
+    --surface-container: #ffffff; /* White cards */
+    --surface-container-low: #f1f5f9; /* Slate 100 */
+    --surface-container-high: #e2e8f0; /* Slate 200 */
+    --surface-container-highest: #cbd5e1; /* Slate 300 - borders/hovers */
+    --surface-bright: #ffffff;
+    
+    --on-surface-variant: #64748b; /* Slate 500 - De-emphasized text */
+    --on-primary-fixed: #ffffff;
+    --outline: #94a3b8; /* Slate 400 for light mode outlines/placeholders */
+    --outline-variant: #cbd5e1; /* Slate 300 for light mode outlines */
+  }
+  
+  .dark {
+    /* DARK MODE COLORS (Luminous Premium Theme) */
+    --primary: #ff87bc;
+    --secondary: #ad89ff;
+    
+    --surface: #080e1a;
+    --on-surface: #e5ebfc;
+    
+    --surface-container: #121a28;
+    --surface-container-low: #0d1320;
+    --surface-container-high: #18202f;
+    --surface-container-highest: #1d2636;
+    --surface-bright: #232c3e;
+    
+    --on-surface-variant: #a5abbb;
+    --on-primary-fixed: #5c0036;
+    --outline: #6f7584; /* Based on the original HTML design */
+    --outline-variant: #424855; /* Dark layout borders */
+  }
+
+  /* Reset & Baseline */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(13, 19, 32, 0.7);
+    backdrop-filter: blur(20px);
+  }
+  .dark .glass-panel {
+    background: rgba(13, 19, 32, 0.7);
+  }
+  :root:not(.dark) .glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .signature-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+button:not([class*="absolute"]):not([class*="fixed"]) {
+  position: relative;
+  overflow: hidden;
+}
+
+.global-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 600ms linear;
+  background-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.dark .global-ripple {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Global Theme Transition Synchronization */
+html, body, #root {
+  @apply transition-colors duration-300 ease-in-out;
+}
+
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-container-low);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) var(--surface-container-low);
+}
+
+/* === Quill Editor Custom Styles === */
+.quill-wrapper .ql-toolbar.ql-snow {
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px 12px 0 0;
+  background: var(--surface-container-low);
+}
+
+.quill-wrapper .ql-container.ql-snow {
+  border: 1px solid var(--outline-variant);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  background: var(--surface-container);
+  min-height: 250px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--on-surface);
+}
+
+.quill-wrapper .ql-editor {
+  min-height: 250px;
+  line-height: 1.8;
+  color: var(--on-surface);
+}
+
+.quill-wrapper .ql-editor.ql-blank::before {
+  color: var(--outline);
+  font-style: normal;
+}
+
+.quill-wrapper .ql-editor img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+/* Toolbar icons color */
+.quill-wrapper .ql-snow .ql-stroke {
+  stroke: var(--on-surface-variant);
+}
+.quill-wrapper .ql-snow .ql-fill {
+  fill: var(--on-surface-variant);
+}
+.quill-wrapper .ql-snow .ql-picker-label {
+  color: var(--on-surface-variant);
+}
+.quill-wrapper .ql-snow .ql-picker-options {
+  background: var(--surface-container-high);
+  border-color: var(--outline-variant);
+  border-radius: 8px;
+}
+.quill-wrapper .ql-snow .ql-picker-item {
+  color: var(--on-surface);
+}
+
+/* Active/hover states */
+.quill-wrapper .ql-snow .ql-active .ql-stroke {
+  stroke: var(--primary);
+}
+.quill-wrapper .ql-snow .ql-active .ql-fill {
+  fill: var(--primary);
+}
+.quill-wrapper .ql-snow button:hover .ql-stroke {
+  stroke: var(--primary);
+}
+.quill-wrapper .ql-snow button:hover .ql-fill {
+  fill: var(--primary);
+}
+.quill-wrapper .ql-snow .ql-active {
+  color: var(--primary);
+}

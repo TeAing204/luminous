@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+html, body, #root, .app{
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+:root{
+  --main-color: #8c0d4f;
+  --black-color: #212529;
+  --cream-color: #f6f6f7;
+  --title-color: #3e0925;
+
+  --font-inter: "Inter", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+}
+
+@theme {
+  --font-be: "Be_Vietnam_Pro", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+}
+
+/* =================== PRODUCT DETAIL START =================== */
+.image-gallery-slide img {
+  border: 2px solid var(--cream-color); 
+}
+
+/* thumbnail */
+.image-gallery-thumbnail {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-right: 6px;
+  border: 1px solid transparent;
+}
+
+.image-gallery-thumbnail img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.image-gallery-thumbnail.active,
+.image-gallery-thumbnail:hover {
+  border: 2px solid var(--main-color) !important; 
+}
+
+/* prev-next */
+.image-gallery-left-nav,
+.image-gallery-right-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.image-gallery-left-nav:hover,
+.image-gallery-right-nav:hover {
+  background: var(--main-color);
+}
+
+.image-gallery-left-nav .image-gallery-svg,
+.image-gallery-right-nav .image-gallery-svg {
+  width: 22px;
+  height: 22px;
+  color: white;
+}
+/* =================== PRODUCT DETAIL END =================== */
+
+/* =================== RICH CONTENT (Full Description) =================== */
+.rich-content {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #374151;
+}
+
+.rich-content h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--title-color);
+  margin: 1.5rem 0 0.75rem;
+  line-height: 1.3;
+}
+
+.rich-content h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--title-color);
+  margin: 1.25rem 0 0.6rem;
+  line-height: 1.35;
+}
+
+.rich-content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--title-color);
+  margin: 1rem 0 0.5rem;
+}
+
+.rich-content p {
+  margin-bottom: 0.75rem;
+}
+
+.rich-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 1rem auto;
+  display: block;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.rich-content ul,
+.rich-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.rich-content ul {
+  list-style-type: disc;
+}
+
+.rich-content ol {
+  list-style-type: decimal;
+}
+
+.rich-content li {
+  margin-bottom: 0.35rem;
+}
+
+.rich-content a {
+  color: var(--main-color);
+  text-decoration: underline;
+  transition: opacity 0.2s;
+}
+
+.rich-content a:hover {
+  opacity: 0.8;
+}
+
+.rich-content blockquote {
+  border-left: 4px solid var(--main-color);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: var(--cream-color);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: #4b5563;
+}
+
+.rich-content strong {
+  font-weight: 700;
+  color: var(--title-color);
+}
+
+.rich-content em {
+  font-style: italic;
+}
+/* =================== RICH CONTENT END =================== */
+
+/* =================== CHAT WIDGET =================== */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* =================== CHAT WIDGET END =================== */
+
+/* =================== RIPPLE EFFECT =================== */
+button {
+  cursor: pointer;
+}
+
+button:not([class*="absolute"]):not([class*="fixed"]) {
+  position: relative;
+  overflow: hidden;
+}
+
+.global-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 600ms linear;
+  background-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.dark .global-ripple {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
